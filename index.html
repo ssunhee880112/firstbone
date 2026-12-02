@@ -14,6 +14,9 @@
 .dept-items li:hover .i { background: transparent; color: #3b4250; transform: translateY(-4px); }
 .dept-ico { color: #3b4250; --ico-accent: #35b2c4; }
 .dept-ico svg { width: 50px; height: 50px; }
+/* 진료장비 카드: 사진이 밝아 흰 글씨가 잘 보이도록 더 어둡게 */
+.reason.reason-dark::before { background: linear-gradient(180deg, rgba(10, 30, 68, .55) 0%, rgba(10, 30, 68, .82) 100%); }
+.reason.reason-dark:hover::before { background: rgba(14, 42, 92, .88); }
 </style>
 </head>
 <body>
@@ -212,7 +215,7 @@
             <p class="desc">내원하시는 분들의 편의를 위해<br>자주식 주차 가능 대수를 안내해 드리고 있습니다.</p>
           </div>
         </div>
-        <div class="reason">
+        <div class="reason reason-dark">
           <img src="images/feature_d.jpg" alt="대학병원급 진료장비" style="object-position:76% center">
           <div class="txt">
             <span class="num">03</span>
