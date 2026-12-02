@@ -220,9 +220,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .doctor-photo img { width: 100%; }
 
 /* ---------- 남다른 이유 ---------- */
-.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .reason {
-  position: relative; height: 440px; border-radius: var(--radius); overflow: hidden; cursor: default;
+  position: relative; height: 420px; border-radius: var(--radius); overflow: hidden; cursor: default;
 }
 .reason img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
 .reason::before {
@@ -236,10 +236,13 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   padding: 40px;
 }
 .reason .num { font-size: 15px; font-weight: 700; letter-spacing: .1em; opacity: .8; margin-bottom: 14px; }
-.reason h3 { font-size: 32px; font-weight: 800; line-height: 1.35; transition: transform .5s; }
+.reason h3 { font-size: 28px; font-weight: 800; line-height: 1.35; transition: transform .5s; }
+/* 사진 없는 카드(대학병원급 진료장비) 임시 배경 */
+.reason-ph { width: 100%; height: 100%; background: linear-gradient(160deg, #6f8fb8 0%, #2b4f86 100%); transition: transform .7s; }
+.reason:hover .reason-ph { transform: scale(1.08); }
 .reason .desc {
   max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
-  font-size: 17px; line-height: 1.7; transition: max-height .5s, opacity .5s, margin .5s;
+  font-size: 16px; line-height: 1.7; transition: max-height .5s, opacity .5s, margin .5s;
 }
 .reason:hover img { transform: scale(1.08); }
 .reason:hover::before { background: rgba(14, 42, 92, .86); }
@@ -247,10 +250,10 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 
 /* ---------- 진료과목 ---------- */
 /* 진료과목 이미지 메뉴 (이수탑정형외과 참고: 세로 사진 카드가 붙어서 이어짐) */
-.dept-tabs { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 100px; overflow: hidden; }
+.dept-tabs { display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 100px; overflow: hidden; }
 .dept-tab {
   position: relative; height: 470px; overflow: hidden;
-  display: flex; align-items: flex-end; padding: 0 30px 34px;
+  display: flex; align-items: flex-end; padding: 0 24px 34px;
 }
 .dept-tab .bg {
   position: absolute; inset: 0;
@@ -461,7 +464,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .doctor-wrap { grid-template-columns: 1fr; gap: 30px; }
   .doctor-info { padding-bottom: 0; }
   .doctor-photo { max-width: 520px; margin: 0 auto; }
-  .reasons { grid-template-columns: 1fr; }
+  .reasons { grid-template-columns: repeat(2, 1fr); }
   .reason { height: 320px; }
   .reason .desc { max-height: 200px; opacity: 1; margin-top: 18px; }
   .dept-tabs { grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -475,6 +478,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .footer .f-logo { border-right: 0; padding-right: 0; }
 }
 @media (max-width: 720px) {
+  .reasons { grid-template-columns: 1fr; }
   .section { padding: 80px 0; }
   .sec-head { margin-bottom: 44px; }
   .sec-head h2 { font-size: 32px; }
