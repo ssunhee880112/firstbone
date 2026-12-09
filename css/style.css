@@ -16,7 +16,7 @@
   --white: #fff;
   --radius: 20px;
   --header-h: 88px;
-  --band-h: 44px;
+  --band-h: 54px;
   --max: 1280px;
   --shadow: 0 10px 30px rgba(14, 42, 92, 0.08);
 }
@@ -59,9 +59,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   position: fixed; inset: 0 0 auto 0; z-index: 101; height: var(--band-h);
   display: flex; align-items: center; justify-content: center; gap: 10px;
   background: linear-gradient(90deg, #0e2a5c 0%, #1b4f9c 50%, #0e2a5c 100%);
-  color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+  color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
 }
-.topband .moon { width: 22px; height: 22px; flex-shrink: 0; }
+.topband .moon { width: 34px; height: 34px; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(255, 210, 60, .45)); }
 .topband b { color: #ffd84d; font-weight: 800; }
 
 /* ---------- 헤더 ---------- */
@@ -496,9 +496,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .footer .f-logo { border-right: 0; padding-right: 0; }
 }
 @media (max-width: 720px) {
-  :root { --band-h: 36px; }
-  .topband { font-size: 14.5px; gap: 6px; }
-  .topband .moon { width: 18px; height: 18px; }
+  :root { --band-h: 44px; }
+  .topband { font-size: 17px; gap: 6px; }
+  .topband .moon { width: 26px; height: 26px; }
   .info-card h3 .night-pill { font-size: 14px; padding: 5px 12px; }
   .reasons { grid-template-columns: 1fr; }
   .section { padding: 80px 0; }
