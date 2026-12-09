@@ -16,12 +16,13 @@
   --white: #fff;
   --radius: 20px;
   --header-h: 88px;
+  --band-h: 44px;
   --max: 1280px;
   --shadow: 0 10px 30px rgba(14, 42, 92, 0.08);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--band-h)); }
 body {
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: var(--text);
@@ -53,9 +54,19 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .sec-head h2 em { font-style: normal; color: var(--blue); }
 .sec-head p { margin-top: 20px; font-size: 18px; color: var(--text-sub); }
 
+/* ---------- 상단 띠 (야간진료 안내) ---------- */
+.topband {
+  position: fixed; inset: 0 0 auto 0; z-index: 101; height: var(--band-h);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: linear-gradient(90deg, #0e2a5c 0%, #1b4f9c 50%, #0e2a5c 100%);
+  color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+}
+.topband .moon { width: 22px; height: 22px; flex-shrink: 0; }
+.topband b { color: #ffd84d; font-weight: 800; }
+
 /* ---------- 헤더 ---------- */
 .header {
-  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  position: fixed; inset: var(--band-h) 0 auto 0; z-index: 100;
   height: var(--header-h);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
@@ -89,7 +100,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 /* ---------- 메인 비주얼 (롤링배너) ---------- */
 .hero {
   position: relative; height: 100vh; min-height: 680px; max-height: 1000px;
-  margin-top: var(--header-h); overflow: hidden;
+  margin-top: calc(var(--header-h) + var(--band-h)); overflow: hidden;
   background: var(--navy-deep);
 }
 .hero-slide {
@@ -292,7 +303,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .dept {
   display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; align-items: center;
   padding: 70px 0; border-top: 1px solid var(--line);
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: calc(var(--header-h) + var(--band-h) + 20px);
 }
 .dept:first-of-type { border-top: 0; }
 .dept.reverse .dept-text { order: 2; }
@@ -378,6 +389,11 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .info-card { background: #fff; border-radius: var(--radius); padding: 48px 52px; box-shadow: var(--shadow); }
 .info-card .label { font-size: 17px; color: var(--text-sub); font-weight: 600; }
 .info-card h3 { font-size: 30px; font-weight: 800; margin-top: 4px; margin-bottom: 26px; }
+.info-card h3 .night-pill {
+  display: inline-block; vertical-align: middle; margin-left: 10px; padding: 6px 16px; border-radius: 999px;
+  background: var(--blue-mid); color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4;
+  position: relative; top: -3px;
+}
 .hours li {
   display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px dashed var(--line);
   font-size: 17px;
@@ -453,7 +469,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   :root { --header-h: 72px; }
   .menu-btn { display: block; }
   .gnb {
-    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+    /* 헤더의 backdrop-filter 때문에 헤더 기준으로 위치가 잡힘 → 헤더 바로 아래부터 화면 끝까지 */
+    position: fixed; top: 100%; left: 0; right: 0; bottom: auto;
+    height: calc(100vh - var(--header-h) - var(--band-h)); overflow-y: auto;
     flex-direction: column; gap: 0; padding: 20px 24px; background: #fff;
     transform: translateX(100%); transition: transform .35s;
   }
@@ -478,6 +496,10 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .footer .f-logo { border-right: 0; padding-right: 0; }
 }
 @media (max-width: 720px) {
+  :root { --band-h: 36px; }
+  .topband { font-size: 14.5px; gap: 6px; }
+  .topband .moon { width: 18px; height: 18px; }
+  .info-card h3 .night-pill { font-size: 14px; padding: 5px 12px; }
   .reasons { grid-template-columns: 1fr; }
   .section { padding: 80px 0; }
   .sec-head { margin-bottom: 44px; }
